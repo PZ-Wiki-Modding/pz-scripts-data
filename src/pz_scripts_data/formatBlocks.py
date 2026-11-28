@@ -252,6 +252,8 @@ def find_variants(blocks: dict[str, ScriptsBlock]) -> None:
                 raise ValueError(f"Source block '{variant.source}' not found for variant '{def_id}'.")
             # deep copy source params
             source_params = copy.deepcopy(source_block.parameters)
+            for param in source_params.values():
+                param.is_from_variant = True
 
             # update source parameters with the block's parameters
             # to override any existing parameters with the block's parameters

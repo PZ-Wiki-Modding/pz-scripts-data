@@ -512,6 +512,8 @@ class ParameterDefinition(SchemaModel):
         alias="seeAlso",
     )
     """A list of other parameters that are related to this one."""
+    is_from_variant: bool = False
+    """Indicates whether the parameter is originally from a variant."""
 
 class VariantDefinition(SchemaModel):
     """Schema for defining a variant of a block type."""
