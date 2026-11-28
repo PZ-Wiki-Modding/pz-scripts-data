@@ -624,6 +624,11 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "is_from_variant": {
+          "default": false,
+          "description": "Indicates whether the parameter is originally from a variant.",
+          "type": "boolean"
         }
       },
       "required": [
