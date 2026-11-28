@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Annotated, Any, Literal, Self, TypeVar, Generic
 from deprecated.sphinx import deprecated
 
-from pydantic import BaseModel, ConfigDict, Field, WithJsonSchema, model_validator
+from pydantic import BaseModel, RootModel, ConfigDict, Field, WithJsonSchema, model_validator
 from pydantic.json_schema import GenerateJsonSchema, JsonSchemaValue
 from pydantic_core import core_schema
 
@@ -587,8 +587,9 @@ class BlockDefinition(SchemaModel):
     description: str | None = None
     """A brief description of the block type."""
     block_id: BlockID | None = Field(None, alias="ID")
-    parents: list[str] | None = None
+    parents: list[str] = Field(default_factory=list)
     """A list of valid parent block types."""
+    # TODO: swap to Need handling
     needs_children: list[str] | None = Field(
         None,
         alias="needsChildren",
@@ -640,6 +641,12 @@ class BlockDefinition(SchemaModel):
             return _get_deprecated_variant_of()
         return None
 
+    def get_name(self) -> str:
+        variant = self.variant
+        if variant is not None:
+            return variant.name
+        return self.name
+
 class _BlocksJsonSchemaGenerator(GenerateJsonSchema):
     """Draft-07 output without null members, titles or `default: null` 
     entries, matching the hand-written schema."""
@@ -670,10 +677,10 @@ class ScriptsBlock(BlockDefinition):
     """Block used by the pipeline: parameters are keyed by lowercase name and relations are filled in during preparation."""
 
     # we change the parameters field structure from list to a dictionary
-    def_id: str = Field(..., alias="def_id")
+    def_id: str = Field(default_factory=_generate_default_def_id, alias="def_id")
     parameters: dict[str, ParameterDefinition] = Field(default_factory=dict) # pyright: ignore[reportIncompatibleVariableOverride]
-    children: list[str] | None = None
-    variants: list[str] | None = None
+    children: list[str] = Field(default_factory=list)
+    variants: list[str] = Field(default_factory=list)
 
     @model_validator(mode="before")
     @classmethod
@@ -692,7 +699,23 @@ class ScriptsBlock(BlockDefinition):
             keyed[name.lower()] = param
         return {**data, "parameters": keyed}
 
+class ScriptsBlocksFile(RootModel[dict[str, ScriptsBlock]]):
+    """Root model for out/scriptsBlocks.json: maps block def_id -> ScriptsBlock."""
+    root: dict[str, ScriptsBlock]
 
+    # reimplement methods from dict class for convenience
+    def values(self):
+        return self.root.values()
+    def keys(self):
+        return self.root.keys()
+    def items(self):
+        return self.root.items()
+    def __len__(self) -> int:
+        return len(self.root)
+    def __getitem__(self, key: str) -> ScriptsBlock:
+        return self.root[key]
+    def get(self, key: str, default: ScriptsBlock | None = None) -> ScriptsBlock | None:
+        return self.root.get(key, default)
 
 def build_json_schema() -> dict[str, Any]:
     return BlockDefinition.model_json_schema(by_alias=True, schema_generator=_BlocksJsonSchemaGenerator)
