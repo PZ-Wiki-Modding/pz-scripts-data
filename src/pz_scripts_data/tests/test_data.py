@@ -15,6 +15,7 @@ from jsonschema import Draft7Validator
 from typing import Literal
 
 from pz_scripts_data.schema import ScriptsBlock, DEFAULT_SCHEMA_OUTPUT, output_json_schema
+from pz_scripts_data import formatBlocks
 
 # Default paths
 DEFAULT_BLOCKS_DIR = Path("data/blocks")
@@ -138,6 +139,45 @@ def test_default_def_id():
     block = ScriptsBlock.model_validate(data)
     print(block.def_id)
     assert block.def_id == "test_block"
+
+def test_format_outputs_populated_relationships(tmp_path, monkeypatch):
+    blocks_dir = tmp_path / "blocks"
+    roots_dir = tmp_path / "roots"
+    blocks_dir.mkdir()
+    roots_dir.mkdir()
+    (roots_dir / "root.yaml").write_text("name: Root\nversion: 1.0\n")
+    (blocks_dir / "parent.yaml").write_text("name: Parent\nparents: [Root]\nversion: 1.0\n")
+    (blocks_dir / "child.yaml").write_text("name: Child\nparents: [Parent]\n")
+    (blocks_dir / "variant.yaml").write_text(
+        "name: Variant\nvariant:\n  name: Variant\n  source: parent\n"
+    )
+    (blocks_dir / "legacy.yaml").write_text("name: Legacy\nvariantOf: Parent\n")
+    (blocks_dir / "unrelated.yaml").write_text("name: Unrelated\n")
+    (blocks_dir / "z_ref.yaml").write_text('name: Ref\n"#ref": Parent\n')
+    (blocks_dir / "explicit.yaml").write_text(
+        "name: Explicit\nchildren: []\nvariants: []\n"
+    )
+    blocks_output = tmp_path / "scriptsBlocks.json"
+    roots_output = tmp_path / "roots.json"
+    monkeypatch.setattr(formatBlocks, "items", [
+        {"input": blocks_dir, "output": blocks_output, "data": None},
+        {"input": roots_dir, "output": roots_output, "data": None},
+    ])
+
+    formatBlocks.main()
+
+    blocks = json.loads(blocks_output.read_text())
+    roots = json.loads(roots_output.read_text())
+    assert blocks["parent"]["children"] == ["child"]
+    assert blocks["parent"]["variants"] == ["legacy", "variant"]
+    assert roots["root"]["children"] == ["parent"]
+    assert "children" not in blocks["unrelated"]
+    assert "variants" not in blocks["unrelated"]
+    assert "children" not in blocks["z_ref"]
+    assert blocks["explicit"]["children"] == []
+    assert blocks["explicit"]["variants"] == []
+    assert "version" not in blocks["parent"]
+    assert "version" not in roots["root"]
 
 
 

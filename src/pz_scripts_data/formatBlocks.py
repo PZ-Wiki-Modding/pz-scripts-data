@@ -7,7 +7,7 @@ import yaml
 from pydantic import BaseModel, ValidationError
 
 from pz_scripts_data.blocks import PropertyData
-from pz_scripts_data.schema import ScriptsBlock, ParameterDefinition
+from pz_scripts_data.schema import ScriptsBlocksFile, ScriptsBlock, ParameterDefinition
 
 
 class Item(TypedDict):
@@ -91,10 +91,12 @@ def add_source_ref_to_targets(
     will add source_name in the array stored at key array_type of the targets of targets_names.
     (child_name --append--> array (key: children) of each parents)
     """
+    # print(source_name, targets_names, array_type)
     _processed: list[str] = []
     for item in items:
         blocks = item['data']
         assert blocks is not None, "Something went wrong."
+        # print(blocks.keys())
 
         # add children_name ref to every parents
         for parent_name in targets_names:
@@ -108,11 +110,13 @@ def add_source_ref_to_targets(
 
             # add name
             children: list[str] = getattr(parent_block, array_type)
+            # print("\t", parent_name, children)
             if source_name not in children:
                 children.append(source_name.lower())
             _processed.append(parent_name)
 
     # we make sure they were all properly processed
+    # print("\t"*2, _processed)
     if len(targets_names) != len(_processed):
         missing = set(targets_names) - set(_processed)
         raise ValueError(f"Some {array_type} blocks not found for block '{source_name}': {', '.join(missing)}")
@@ -281,6 +285,7 @@ def prepare(item: Item, items: list[Item]) -> dict[str, ScriptsBlock]:
         prepare_relationship(block, items)
         copy_block_ref(block, items)
         copy_parameters_ref(block.parameters, items)
+        print(block.get_name(), block.children)
 
     # find and assign variants to their source blocks
     find_variants(blocks)
@@ -300,10 +305,15 @@ def prepare(item: Item, items: list[Item]) -> dict[str, ScriptsBlock]:
 def serialize(blocks: dict[str, ScriptsBlock]) -> dict[str, dict[str, Any]]:
     # only write the fields that were set, using their schema (alias) names
     # the version is only used for validation, so it is not written
-    return {
-        name: block.model_dump(by_alias=True, exclude_unset=True, exclude={"version"})
-        for name, block in blocks.items()
-    }
+    for block in blocks.values():
+        # Mark in-place list mutations as set after all relationship and ref processing.
+        if block.children:
+            block.children = block.children
+        if block.variants:
+            block.variants = block.variants
+    return ScriptsBlocksFile.model_validate(blocks).model_dump(
+        by_alias=True, exclude_unset=True, exclude={"__all__": {"version"}}
+    )
 
 
 def main():
@@ -316,8 +326,11 @@ def main():
         output_file.parent.mkdir(parents=True, exist_ok=True)
         with open(output_file, 'w', encoding='utf-8') as f:
             assert item['data'] is not None
-            json.dump(serialize(item['data']), f, indent=2, 
-                      ensure_ascii=False, sort_keys=True)
+            json.dump(
+                serialize(item['data']),
+                f, indent=2,
+                ensure_ascii=False, sort_keys=True
+            )
 
 if __name__ == "__main__":
     main()

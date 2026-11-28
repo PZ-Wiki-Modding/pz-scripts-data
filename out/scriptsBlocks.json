@@ -51,6 +51,10 @@
   },
   "animation": {
     "ID": {},
+    "children": [
+      "copyframe",
+      "copyframes"
+    ],
     "def_id": "animation",
     "description": "It is unknown what this block does.",
     "name": "animation",
@@ -207,6 +211,9 @@
   },
   "blendblacklist": {
     "#ref": "BlendWhiteList",
+    "children": [
+      "categories"
+    ],
     "def_id": "blendblacklist",
     "description": "BlendWhiteList defines a whitelist for fluids that the fluid can be blended with, while BlendBlackList defines a blacklist. By default those blocks are set whitelist, but you can add one of the available parameters to indicate whenever the block is a whitelist or a blacklist.\n\nFluids that are whitelisted/blacklisted can be identified either by their category via the use of a [categories](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/categories.html) child block, or by their name via the use of the [fluid](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/blendwhitelist.html#fluid) parameter.",
     "name": "BlendBlackList",
@@ -216,6 +223,9 @@
     ]
   },
   "blendwhitelist": {
+    "children": [
+      "categories"
+    ],
     "def_id": "blendwhitelist",
     "description": "BlendWhiteList defines a whitelist for fluids that the fluid can be blended with, while BlendBlackList defines a blacklist. By default those blocks are set whitelist, but you can add one of the available parameters to indicate whenever the block is a whitelist or a blacklist.\n\nFluids that are whitelisted/blacklisted can be identified either by their category via the use of a [categories](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/categories.html) child block, or by their name via the use of the [fluid](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/blendwhitelist.html#fluid) parameter.",
     "name": "BlendWhiteList",
@@ -594,6 +604,9 @@
   },
   "clock": {
     "ID": {},
+    "children": [
+      "hand"
+    ],
     "def_id": "clock",
     "description": "",
     "name": "clock",
@@ -649,6 +662,20 @@
     "parents": [
       "item",
       "entity"
+    ],
+    "variants": [
+      "component_contextmenuconfig",
+      "component_craftbench",
+      "component_craftbenchsounds",
+      "component_craftrecipe",
+      "component_dryingcraftlogic",
+      "component_durability",
+      "component_fluidcontainer",
+      "component_resources",
+      "component_spriteconfig",
+      "component_spriteoverlayconfig",
+      "component_uiconfig",
+      "component_wallcoveringconfig"
     ]
   },
   "component_contextmenuconfig": {
@@ -670,6 +697,9 @@
         "WallCoveringConfig"
       ]
     },
+    "children": [
+      "contextentry"
+    ],
     "def_id": "component_contextmenuconfig",
     "description": "",
     "name": "component",
@@ -819,6 +849,9 @@
         "WallCoveringConfig"
       ]
     },
+    "children": [
+      "inputs"
+    ],
     "def_id": "component_craftrecipe",
     "description": "",
     "name": "component",
@@ -1060,6 +1093,10 @@
         "WallCoveringConfig"
       ]
     },
+    "children": [
+      "fluids",
+      "whitelist"
+    ],
     "def_id": "component_fluidcontainer",
     "description": "Adds a fluid container to an item",
     "name": "component",
@@ -1215,6 +1252,9 @@
         "WallCoveringConfig"
       ]
     },
+    "children": [
+      "group"
+    ],
     "def_id": "component_resources",
     "description": "",
     "name": "component",
@@ -1253,6 +1293,9 @@
         "WallCoveringConfig"
       ]
     },
+    "children": [
+      "face"
+    ],
     "def_id": "component_spriteconfig",
     "description": "",
     "name": "component",
@@ -1334,6 +1377,9 @@
         "WallCoveringConfig"
       ]
     },
+    "children": [
+      "style"
+    ],
     "def_id": "component_spriteoverlayconfig",
     "description": "",
     "name": "component",
@@ -1494,6 +1540,9 @@
     ]
   },
   "components": {
+    "children": [
+      "_component_block"
+    ],
     "def_id": "components",
     "description": "",
     "name": "components",
@@ -1628,6 +1677,12 @@
         "sourceFile": "Recipes"
       }
     },
+    "children": [
+      "inputs",
+      "itemmapper",
+      "outputs",
+      "overlaymapper"
+    ],
     "def_id": "craftrecipe",
     "description": "The 'craftRecipe' script block is used to define a crafting recipe, which allows players to craft items or tiles in the game based on the parent script block. For example, a craftRecipe defined inside a [module](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/module.html) will be a recipe to craft an item usually, while when defined inside an [entity](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/entity.html) it will be the building recipe for that entity.\n\nA craftRecipe will usually require an [inputs](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/inputs.html) and [outputs](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/outputs.html) block. Other parameters are used to define properties of this recipe, such as the [time](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/craftrecipe.html#time) it takes to craft or the [XP awarded](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/craftrecipe.html#xpaward) for crafting it.\n\nFor example:\n```cpp\nmodule yourModule /* or Base */\n{\n    craftRecipe yourRecipeID\n    {\n        ...\n    }\n}\n```\n\nSome methods to modify existing recipes are documented on the [wiki](https://pzwiki.net/wiki/CraftRecipe#Modifying_existing_recipes).\n\nTo define a translation for this recipe, you need to create an entry in the translation file [Recipes.json](https://pz-wiki-modding.github.io/PZ-API-Docs/translations/translation_files.html#recipes). The translation entry should be formatted like this:\n```json\n{\n  \"yourRecipeID\": \"Your recipe\"\n}\n```\n\nNotice how you shouldn't use the [module](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/module.html) in the translation file key and only the craftRecipe ID.\n\nHere's an example of a craftRecipe with some parameters defined:\n```cpp\ncraftRecipe SawLogs\n{\n    timedAction = SawLogs,\n    Time = 230,\n    Tags = InHandCraft;CanBeDoneFromFloor,\n    category = Carpentry,\n    xpAward = Woodwork:5,\n    inputs\n    {\n        item 1 [Base.Log] flags[Prop2],\n        item 1 tags[Saw] mode:keep flags[MayDegradeLight;Prop1],\n    }\n    outputs\n    {\n        item 3 Base.Plank,\n    }\n}\n```\n\nOr:\n```cpp\ncraftRecipe CarveWhistle\n{\n    time = 200,\n    tags = AnySurfaceCraft;Survivalist,\n    category = Carving,\n    xpAward = Carving:60,\n    SkillRequired = Carving:6,\n    needTobeLearn = true,\n    AutoLearnAny = Carving:8,\n    timedAction = SharpenStake,\n    inputs\n    {\n        item 1 tags[DrillWood;DrillMetal;DrillWoodPoor] mode:keep flags[MayDegradeLight],\n        item 1 tags[SharpKnife] mode:keep flags[MayDegradeLight],\n        item 1 [Base.SmallAnimalBone] flags[Prop2;AllowDestroyedItem],\n    }\n    outputs\n    {\n        item 1 Base.Whistle_Bone,\n    }\n}\n```\n\nAnd a more advanced one:\n```cpp\ncraftRecipe RefillHurricaneLantern\n{\n    timedAction = Making,\n    Time = 50,\n    OnCreate = Recipe.OnCreate.RefillHurricaneLantern,\n    /* OnTest = Recipe.OnTest.RefillHurricaneLantern, */\n    Tags = InHandCraft;CanBeDoneInDark,\n    category = Miscellaneous, /*category = Survival,*/\n    inputs\n    {\n        item 1 [Base.Lantern_Hurricane;Base.Lantern_Hurricane_Copper;Base.Lantern_Hurricane_Forged;Base.Lantern_Hurricane_Gold;Base.Lantern_Hurricane_Silver] mode:destroy flags[NotFull;AllowFavorite;InheritFavorite;ItemCount] mappers[LampMapper],\n        item 1 [*],\n        -fluid 1.0 [Petrol],\n    }\n    outputs\n    {\n        item 1 mapper:LampMapper,\n    }\n    itemMapper LampMapper\n    {\n        Base.Lantern_Hurricane = Base.Lantern_Hurricane,\n        Base.Lantern_Hurricane_Copper = Base.Lantern_Hurricane_Copper,\n        Base.Lantern_Hurricane_Forged = Base.Lantern_Hurricane_Forged,\n        Base.Lantern_Hurricane_Gold = Base.Lantern_Hurricane_Gold,\n        Base.Lantern_Hurricane_Silver = Base.Lantern_Hurricane_Silver,\n\n        default = Base.Lantern_Hurricane,\n    }\n}\n```",
     "name": "craftRecipe",
@@ -2011,6 +2066,10 @@
         "xuiSkin"
       ]
     },
+    "children": [
+      "component",
+      "components"
+    ],
     "def_id": "entity",
     "description": "Defines a tile with special properties.",
     "name": "entity",
@@ -2143,6 +2202,9 @@
         "N_OPEN"
       ]
     },
+    "children": [
+      "layer"
+    ],
     "def_id": "face",
     "description": "",
     "name": "face",
@@ -2207,6 +2269,12 @@
   },
   "fluid": {
     "ID": {},
+    "children": [
+      "blendwhitelist",
+      "categories",
+      "poison",
+      "properties"
+    ],
     "def_id": "fluid",
     "description": "Create a new fluid definition. Different properties can be provided for the fluid v ia the use of different children blocks:\n- [Properties](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/properties.html) is used to indicate the various stats change that drinking this fluid would cause to the player.\n- [Categories](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/categories.html) act as tags for the fluid, to easily identify it.\n- [BlendWhiteList](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/blendwhitelist.html) and [BlendBlackList](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/blendblacklist.html) are used to provide rules for the blending of this fluid with other fluids.\n- [Poison](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/poison.html) is used to define poison properties for the fluid.",
     "name": "fluid",
@@ -2408,6 +2476,9 @@
         "sourceFile": "ItemName"
       }
     },
+    "children": [
+      "component"
+    ],
     "def_id": "item",
     "description": "The item block is used to create items in the game, from weapons to food and clothing. The parameters available in this block mostly depend on the type of item you are creating, set with [ItemType](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/item.html#scripts-item-itemtype).\n\nTo get started, create a simple item structure by setting that parameter up correctly, then add more parameters as you need. For example, for a normal item:\n```cpp\nmodule yourModule\n{\n  item yourID\n  {\n    ItemType = base:normal,\n    ...\n  }\n}\n```\n\nTo add a name to display for your item, you need to add the item full type, that is its `module.id`, inside the [ItemName](https://pz-wiki-modding.github.io/PZ-API-Docs/translations/translation_files.html#itemname) translation file. Taking the example from above, your translation file would be:\n```json\n{\n  \"yourModule.yourID\": \"Your Item Name\"\n}\n```",
     "name": "item",
@@ -4934,7 +5005,18 @@
       "module"
     ],
     "shortDescription": "Defines an item with different properties.",
-    "softOverride": true
+    "softOverride": true,
+    "variants": [
+      "item_alarmclock",
+      "item_alarmclockclothing",
+      "item_container",
+      "item_drainable",
+      "item_food",
+      "item_literature",
+      "item_radio",
+      "item_weapon",
+      "item_weaponpart"
+    ]
   },
   "item_alarmclock": {
     "#ref": "item",
@@ -32433,6 +32515,9 @@
         "vehicle"
       ]
     },
+    "children": [
+      "attachment"
+    ],
     "def_id": "model",
     "description": "Used to define a model properties so it can be used in other elements of the game, most notably in [items](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/item.html) and [vehicles](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/vehicle.html). The basic structure of a model block is as follows:\n```cpp\nmodule YourModule {\n  model YourModel {\n    mesh = your_model,\n    texture = your_model_texture,\n  }\n}\n```\n\n[Attachments](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/attachment.html) blocks can also be added to the model definition to specify how the model should be placed, rotated and scaled when attached to a parent model.",
     "name": "model",
@@ -32600,6 +32685,33 @@
   },
   "module": {
     "ID": {},
+    "children": [
+      "animation",
+      "animationsmesh",
+      "character_profession_definition",
+      "character_trait_definition",
+      "clock",
+      "craftrecipe",
+      "energy",
+      "entity",
+      "evolvedrecipe",
+      "fixing",
+      "fluid",
+      "imports",
+      "item",
+      "mannequin",
+      "model",
+      "physicshitreaction",
+      "physicsshape",
+      "ragdoll",
+      "sound",
+      "soundtimeline",
+      "template",
+      "timedaction",
+      "vehicle",
+      "vehicleenginerpm",
+      "xuiskin"
+    ],
     "def_id": "module",
     "description": "A module serves as a namespace for your scripts and is the barebone for most scripts you will create in your mod. The game's namespace is `Base`, and while you can insert in it, it is recommended to use your own module for your mod's scripts to avoid conflicts with the game and other mods.\n\nTo define a module, you need to create a block as follows, by changing the ID to a unique name for your mods:\n```cpp\nmodule yourID\n{\n  ...\n}\n```\n\nMost scripts that are defined in a module will need to be refered to by their 'full type', that is `module.id`, but this is a bit inconsistent as some places where a script block needs to be refered to require no module reference. For example, for an item, you can refer to it by its full type `yourModule.yourItemID`.",
     "name": "module",
@@ -32819,6 +32931,15 @@
   },
   "part": {
     "ID": {},
+    "children": [
+      "anim",
+      "container",
+      "door",
+      "lua",
+      "model",
+      "table",
+      "window"
+    ],
     "def_id": "part",
     "description": "",
     "name": "part",
@@ -32861,6 +32982,11 @@
   },
   "passenger": {
     "ID": {},
+    "children": [
+      "anim",
+      "position",
+      "switchseat"
+    ],
     "def_id": "passenger",
     "description": "Defines a passenger position in a vehicle script.",
     "name": "passenger",
@@ -33081,6 +33207,9 @@
   },
   "progress": {
     "ID": {},
+    "children": [
+      "face"
+    ],
     "def_id": "progress",
     "description": "",
     "name": "progress",
@@ -33371,6 +33500,9 @@
         "template"
       ]
     },
+    "children": [
+      "clip"
+    ],
     "def_id": "sound",
     "description": "Makes one or more sound clips available for use in the game. Multiple clips can be added to a sound script, and the game will randomly select one of them to play when the sound is triggered.\n\n```cpp\nmodule yourModule {\n  sound yourSound {\n    category = Animal,\n    loop = true,\n    is3D = true,\n    clip {\n      file = media/sound/RideOfTheValkyries.ogg,\n      distanceMin = 20,\n      distanceMax = 650,\n      reverbFactor = 0.1,\n      volume = 0.7,\n    }\n  }\n}\n```",
     "name": "sound",
@@ -33573,6 +33705,9 @@
     ]
   },
   "spritemodel": {
+    "children": [
+      "tileset"
+    ],
     "def_id": "spritemodel",
     "description": "Used to define tileset properties.",
     "name": "spriteModel",
@@ -33590,6 +33725,10 @@
   },
   "style": {
     "ID": {},
+    "children": [
+      "face",
+      "progress"
+    ],
     "def_id": "style",
     "description": "",
     "name": "style",
@@ -33630,6 +33769,16 @@
   },
   "template": {
     "ID": {},
+    "children": [
+      "area",
+      "attachment",
+      "lightbar",
+      "part",
+      "physics",
+      "skin",
+      "sound",
+      "wheel"
+    ],
     "def_id": "template",
     "description": "",
     "name": "template",
@@ -33639,6 +33788,12 @@
     ]
   },
   "tile": {
+    "children": [
+      "box",
+      "cylinder",
+      "polygon",
+      "properties"
+    ],
     "def_id": "tile",
     "description": "Defines some tile properties of a specific tile on a tileset.",
     "name": "tile",
@@ -33709,6 +33864,9 @@
     ]
   },
   "tilegeometry": {
+    "children": [
+      "tileset"
+    ],
     "def_id": "tilegeometry",
     "description": "Used to define tile geometries for each [tile](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/tile.html) in a [tileset](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/tileset.html).",
     "name": "tileGeometry",
@@ -33730,6 +33888,9 @@
     ]
   },
   "tileset": {
+    "children": [
+      "tile"
+    ],
     "def_id": "tileset",
     "description": "Used to define properties of tiles of tilesets.",
     "name": "tileset",
@@ -33855,6 +34016,18 @@
   },
   "vehicle": {
     "ID": {},
+    "children": [
+      "area",
+      "attachment",
+      "lightbar",
+      "model",
+      "part",
+      "passenger",
+      "physics",
+      "skin",
+      "sound",
+      "wheel"
+    ],
     "def_id": "vehicle",
     "description": "Defines a vehicle.",
     "name": "vehicle",
@@ -34388,6 +34561,9 @@
   },
   "vehicleenginerpm": {
     "ID": {},
+    "children": [
+      "data"
+    ],
     "def_id": "vehicleenginerpm",
     "description": "Unclear how the definition of this block works.\n\nHere's the jeep example from the base game:\n```cpp\nmodule Base \n{\n  vehicleEngineRPM jeep\n  {\n      VERSION = 1,\n      data\n      {\n          gearChange = 3000,\n          afterGearChange = 2000,\n      }\n      data\n      {\n          gearChange = 3500,\n          afterGearChange = 2000,\n      }\n      data\n      {\n          gearChange = 4000,\n          afterGearChange = 2500,\n      }\n      data\n      {\n          gearChange = 4500,\n          afterGearChange = 2800,\n      }\n      data\n      {\n          gearChange = 6000,\n          afterGearChange = 4500,\n      }\n  }\n}\n```",
     "name": "vehicleEngineRPM",
@@ -34468,6 +34644,13 @@
         "default"
       ]
     },
+    "children": [
+      "colors",
+      "entity",
+      "imports",
+      "isbasecomponentpanel",
+      "istablelayoutcell"
+    ],
     "def_id": "xuiskin",
     "description": "Defines a XUI interface skin.",
     "name": "xuiSkin",
