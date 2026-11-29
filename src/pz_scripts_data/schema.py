@@ -600,8 +600,8 @@ class BlockDefinition(SchemaModel):
         alias="softOverride",
     )
     """Indicates whether the block can be soft overridden in scripts."""
-    is_root: bool | None = Field(
-        None,
+    is_root: bool = Field(
+        False,
         alias="isRoot",
     )
     """Indicates whether the block is a root document."""
