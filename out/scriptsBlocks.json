@@ -32727,51 +32727,9 @@
     "name": "option",
     "parameters": {
       "default": {
+        "canBeEmpty": true,
         "description": "The default value of the option. The type of the value must match the type of the option.",
-        "name": "default",
-        "needs": [
-          {
-            "name": "type",
-            "valueToType": {
-              "boolean": "boolean",
-              "double": "float",
-              "integer": "float",
-              "string": "string"
-            }
-          }
-        ]
-      },
-      "max": {
-        "description": "The maximum value the option can have. Only for integer and double types.",
-        "name": "max",
-        "needs": [
-          {
-            "name": "type",
-            "values": [
-              "integer",
-              "double"
-            ]
-          }
-        ],
-        "type": {
-          "main": "float"
-        }
-      },
-      "min": {
-        "description": "The minimum value the option can have. Only for integer and double types.",
-        "name": "min",
-        "needs": [
-          {
-            "name": "type",
-            "values": [
-              "integer",
-              "double"
-            ]
-          }
-        ],
-        "type": {
-          "main": "float"
-        }
+        "name": "default"
       },
       "page": {
         "description": "The sandbox option to add the option to. Can be a custom page.",
@@ -32813,28 +32771,95 @@
     },
     "parents": [
       "root_SandboxOptions"
+    ],
+    "variants": [
+      "option_boolean",
+      "option_double",
+      "option_integer",
+      "option_string"
     ]
   },
   "option_boolean": {
+    "#desc": "option",
     "ID": {},
     "def_id": "option_boolean",
     "description": "Defines a custom sandbox option for a mod. You can find more information about sandbox options [here](https://pzwiki.net/wiki/Sandbox_options).",
     "name": "option",
     "parameters": {
       "default": {
+        "#desc": "option/default",
         "description": "The default value of the option. The type of the value must match the type of the option.",
         "name": "default",
-        "needs": [
-          {
-            "name": "type",
-            "valueToType": {
-              "boolean": "boolean",
-              "double": "float",
-              "integer": "float",
-              "string": "string"
-            }
+        "type": {
+          "main": "boolean"
+        }
+      },
+      "page": {
+        "#ref": "option/page",
+        "description": "The sandbox option to add the option to. Can be a custom page.",
+        "name": "page",
+        "type": {
+          "main": "translation",
+          "translation": {
+            "keyPattern": "Sandbox_{value}",
+            "sourceFile": "Sandbox"
           }
+        }
+      },
+      "translation": {
+        "#ref": "option/translation",
+        "description": "The translation key for the option's name. The translation key in the [Sandbox](https://pz-wiki-modding.github.io/PZ-API-Docs/translations/translation_files.html#sandbox) translation file should have the prefix `Sandbox_`.\n\nFor example, with the translation parameter as such:\n```cpp\ntranslation = MyMod_MyOption,\n```\nThe translation key in the Sandbox translation file should be:\n```json\n\"Sandbox_MyMod_MyOption\": \"My Option\"\n```",
+        "name": "translation",
+        "type": {
+          "main": "translation",
+          "translation": {
+            "keyPattern": "Sandbox_{value}",
+            "sourceFile": "Sandbox"
+          }
+        }
+      },
+      "type": {
+        "description": "The type of the option.",
+        "name": "type",
+        "required": true,
+        "type": {
+          "main": "string"
+        },
+        "values": [
+          "boolean"
         ]
+      }
+    },
+    "parents": [
+      "root_SandboxOptions"
+    ],
+    "variant": {
+      "name": "option (boolean)",
+      "needs": [
+        {
+          "name": "type",
+          "values": [
+            "boolean"
+          ]
+        }
+      ],
+      "source": "option"
+    }
+  },
+  "option_double": {
+    "#desc": "option",
+    "ID": {},
+    "def_id": "option_double",
+    "description": "Defines a custom sandbox option for a mod. You can find more information about sandbox options [here](https://pzwiki.net/wiki/Sandbox_options).",
+    "name": "option",
+    "parameters": {
+      "default": {
+        "#desc": "option/default",
+        "description": "The default value of the option. The type of the value must match the type of the option.",
+        "name": "default",
+        "type": {
+          "main": "float"
+        }
       },
       "max": {
         "description": "The maximum value the option can have. Only for integer and double types.",
@@ -32869,6 +32894,7 @@
         }
       },
       "page": {
+        "#ref": "option/page",
         "description": "The sandbox option to add the option to. Can be a custom page.",
         "name": "page",
         "type": {
@@ -32880,6 +32906,7 @@
         }
       },
       "translation": {
+        "#ref": "option/translation",
         "description": "The translation key for the option's name. The translation key in the [Sandbox](https://pz-wiki-modding.github.io/PZ-API-Docs/translations/translation_files.html#sandbox) translation file should have the prefix `Sandbox_`.\n\nFor example, with the translation parameter as such:\n```cpp\ntranslation = MyMod_MyOption,\n```\nThe translation key in the Sandbox translation file should be:\n```json\n\"Sandbox_MyMod_MyOption\": \"My Option\"\n```",
         "name": "translation",
         "type": {
@@ -32898,17 +32925,194 @@
           "main": "string"
         },
         "values": [
-          "boolean",
-          "integer",
-          "double",
-          "string",
-          "enum"
+          "double"
         ]
       }
     },
     "parents": [
       "root_SandboxOptions"
-    ]
+    ],
+    "variant": {
+      "name": "option (double)",
+      "needs": [
+        {
+          "name": "type",
+          "values": [
+            "double"
+          ]
+        }
+      ],
+      "source": "option"
+    }
+  },
+  "option_integer": {
+    "#desc": "option",
+    "ID": {},
+    "def_id": "option_integer",
+    "description": "Defines a custom sandbox option for a mod. You can find more information about sandbox options [here](https://pzwiki.net/wiki/Sandbox_options).",
+    "name": "option",
+    "parameters": {
+      "default": {
+        "#desc": "option/default",
+        "description": "The default value of the option. The type of the value must match the type of the option.",
+        "name": "default",
+        "type": {
+          "main": "integer"
+        }
+      },
+      "max": {
+        "#ref": "option_double/max",
+        "description": "The maximum value the option can have. Only for integer and double types.",
+        "name": "max",
+        "needs": [
+          {
+            "name": "type",
+            "values": [
+              "integer",
+              "double"
+            ]
+          }
+        ],
+        "type": {
+          "main": "integer"
+        }
+      },
+      "min": {
+        "#ref": "option_double/min",
+        "description": "The minimum value the option can have. Only for integer and double types.",
+        "name": "min",
+        "needs": [
+          {
+            "name": "type",
+            "values": [
+              "integer",
+              "double"
+            ]
+          }
+        ],
+        "type": {
+          "main": "integer"
+        }
+      },
+      "page": {
+        "#ref": "option/page",
+        "description": "The sandbox option to add the option to. Can be a custom page.",
+        "name": "page",
+        "type": {
+          "main": "translation",
+          "translation": {
+            "keyPattern": "Sandbox_{value}",
+            "sourceFile": "Sandbox"
+          }
+        }
+      },
+      "translation": {
+        "#ref": "option/translation",
+        "description": "The translation key for the option's name. The translation key in the [Sandbox](https://pz-wiki-modding.github.io/PZ-API-Docs/translations/translation_files.html#sandbox) translation file should have the prefix `Sandbox_`.\n\nFor example, with the translation parameter as such:\n```cpp\ntranslation = MyMod_MyOption,\n```\nThe translation key in the Sandbox translation file should be:\n```json\n\"Sandbox_MyMod_MyOption\": \"My Option\"\n```",
+        "name": "translation",
+        "type": {
+          "main": "translation",
+          "translation": {
+            "keyPattern": "Sandbox_{value}",
+            "sourceFile": "Sandbox"
+          }
+        }
+      },
+      "type": {
+        "description": "The type of the option.",
+        "name": "type",
+        "required": true,
+        "type": {
+          "main": "string"
+        },
+        "values": [
+          "integer"
+        ]
+      }
+    },
+    "parents": [
+      "root_SandboxOptions"
+    ],
+    "variant": {
+      "name": "option (integer)",
+      "needs": [
+        {
+          "name": "type",
+          "values": [
+            "integer"
+          ]
+        }
+      ],
+      "source": "option"
+    }
+  },
+  "option_string": {
+    "#desc": "option",
+    "ID": {},
+    "def_id": "option_string",
+    "description": "Defines a custom sandbox option for a mod. You can find more information about sandbox options [here](https://pzwiki.net/wiki/Sandbox_options).",
+    "name": "option",
+    "parameters": {
+      "default": {
+        "#desc": "option/default",
+        "canBeEmpty": true,
+        "description": "The default value of the option. The type of the value must match the type of the option.",
+        "name": "default",
+        "type": {
+          "main": "string"
+        }
+      },
+      "page": {
+        "#ref": "option/page",
+        "description": "The sandbox option to add the option to. Can be a custom page.",
+        "name": "page",
+        "type": {
+          "main": "translation",
+          "translation": {
+            "keyPattern": "Sandbox_{value}",
+            "sourceFile": "Sandbox"
+          }
+        }
+      },
+      "translation": {
+        "#ref": "option/translation",
+        "description": "The translation key for the option's name. The translation key in the [Sandbox](https://pz-wiki-modding.github.io/PZ-API-Docs/translations/translation_files.html#sandbox) translation file should have the prefix `Sandbox_`.\n\nFor example, with the translation parameter as such:\n```cpp\ntranslation = MyMod_MyOption,\n```\nThe translation key in the Sandbox translation file should be:\n```json\n\"Sandbox_MyMod_MyOption\": \"My Option\"\n```",
+        "name": "translation",
+        "type": {
+          "main": "translation",
+          "translation": {
+            "keyPattern": "Sandbox_{value}",
+            "sourceFile": "Sandbox"
+          }
+        }
+      },
+      "type": {
+        "description": "The type of the option.",
+        "name": "type",
+        "required": true,
+        "type": {
+          "main": "string"
+        },
+        "values": [
+          "string"
+        ]
+      }
+    },
+    "parents": [
+      "root_SandboxOptions"
+    ],
+    "variant": {
+      "name": "option (string)",
+      "needs": [
+        {
+          "name": "type",
+          "values": [
+            "string"
+          ]
+        }
+      ],
+      "source": "option"
+    }
   },
   "outputs": {
     "def_id": "outputs",

@@ -17,36 +17,10 @@ parameters:
   - string
   - enum
   required: true
-- name: min
-  type:
-    main: float
-  description: |-
-    The minimum value the option can have. Only for integer and double types.
-  needs:
-  - name: type
-    values:
-    - integer
-    - double
-- name: max
-  type:
-    main: float
-  description: |-
-    The maximum value the option can have. Only for integer and double types.
-  needs:
-  - name: type
-    values:
-    - integer
-    - double
 - name: default
   description: |-
     The default value of the option. The type of the value must match the type of the option.
-  needs:
-  - name: type
-    valueToType:
-      integer: float
-      double: float
-      boolean: boolean
-      string: string
+  canBeEmpty: true
 - name: page
   type:
     main: translation

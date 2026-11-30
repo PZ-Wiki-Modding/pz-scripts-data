@@ -1006,6 +1006,7 @@
       "type": "boolean"
     },
     "isRoot": {
+      "default": false,
       "description": "Indicates whether the block is a root document.",
       "type": "boolean"
     },

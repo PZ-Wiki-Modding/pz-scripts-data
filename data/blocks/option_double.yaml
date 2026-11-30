@@ -1,0 +1,48 @@
+name: option
+variant:
+  name: option (double)
+  source: option
+  needs:
+    - name: type
+      values:
+      - double
+"#desc": option
+parents:
+- root_SandboxOptions
+ID: {}
+parameters:
+- name: min
+  description: |-
+    The minimum value the option can have. Only for integer and double types.
+  needs:
+  - name: type
+    values:
+    - integer
+    - double
+  type:
+    main: float
+- name: max
+  description: |-
+    The maximum value the option can have. Only for integer and double types.
+  needs:
+  - name: type
+    values:
+    - integer
+    - double
+  type:
+    main: float
+- name: type
+  description: The type of the option.
+  type:
+    main: string
+  values:
+  - double
+  required: true
+- name: default
+  type:
+    main: float
+  "#desc": option/default
+- name: page
+  "#ref": option/page
+- name: translation
+  "#ref": option/translation

@@ -285,7 +285,6 @@ def prepare(item: Item, items: list[Item]) -> dict[str, ScriptsBlock]:
         prepare_relationship(block, items)
         copy_block_ref(block, items)
         copy_parameters_ref(block.parameters, items)
-        print(block.get_name(), block.children)
 
     # find and assign variants to their source blocks
     find_variants(blocks)
