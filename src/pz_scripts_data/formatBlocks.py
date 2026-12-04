@@ -1,37 +1,13 @@
 import json
+import copy
 from pathlib import Path
 from typing import Any, Literal, Optional, TypedDict
 
 import yaml
-from pydantic import BaseModel, Field, ValidationError, model_validator
+from pydantic import BaseModel, ValidationError
 
 from pz_scripts_data.blocks import PropertyData
-from pz_scripts_data.schema import BlockDefinition, ParameterDefinition
-
-
-class ScriptsBlock(BlockDefinition):
-    """Block used by the pipeline: parameters are keyed by lowercase name and relations are filled in during preparation."""
-
-    parameters: dict[str, ParameterDefinition] = Field(default_factory=dict) # type: ignore
-    children: list[str] | None = None
-    variants: list[str] | None = None
-
-    @model_validator(mode="before")
-    @classmethod
-    def _key_parameters_by_name(cls, data: Any) -> Any:
-        if not isinstance(data, dict):
-            return data
-        parameters = data.get("parameters", [])
-        if not isinstance(parameters, list):
-            return data
-
-        keyed: dict[str, Any] = {}
-        for param in parameters:
-            name = param.get("name") if isinstance(param, dict) else None
-            if not isinstance(name, str):
-                raise ValueError("every parameter must have a 'name' to be referenced")
-            keyed[name.lower()] = param
-        return {**data, "parameters": keyed}
+from pz_scripts_data.schema import ScriptsBlocksFile, ScriptsBlock, ParameterDefinition
 
 
 class Item(TypedDict):
@@ -59,19 +35,21 @@ items: list[Item] = [
 
 ## PROCESS ITEM
 
-def fetchBlocks(item: Item) -> dict[str, ScriptsBlock]:
+def fetchBlocks(input: Path) -> dict[str, ScriptsBlock]:
     # combine all block yaml files into one, validating each against the schema
     blocks: dict[str, ScriptsBlock] = {}
-    for file_path in sorted(item['input'].glob("*.yaml")):
+    for file_path in sorted(input.glob("*.yaml")):
         with open(file_path, 'r', encoding='utf-8') as f:
             data = yaml.safe_load(f)
+        def_id = file_path.stem.lower()
+        data['def_id'] = def_id
         try:
             block = ScriptsBlock.model_validate(data)
         except ValidationError as exc:
             raise ValueError(f"Invalid block definition in '{file_path}':\n{exc}") from exc
-        if block.name.lower() in blocks:
-            raise ValueError(f"Duplicate block name '{block.name}' found in '{file_path}'.")
-        blocks[block.name.lower()] = block
+        if def_id in blocks and block.variant is None:
+            raise ValueError(f"Duplicate block name '{def_id}' found in '{file_path}'. Only variant duplicates are allowed.")
+        blocks[def_id] = block
     return blocks
 
 def process_properties(block: ScriptsBlock) -> ScriptsBlock:
@@ -86,7 +64,7 @@ def process_properties(block: ScriptsBlock) -> ScriptsBlock:
 # main
 
 def process(item: Item) -> dict[str, ScriptsBlock]:
-    blocks = fetchBlocks(item)
+    blocks = fetchBlocks(item['input'])
     for block in blocks.values():
         process_properties(block)
 
@@ -113,10 +91,12 @@ def add_source_ref_to_targets(
     will add source_name in the array stored at key array_type of the targets of targets_names.
     (child_name --append--> array (key: children) of each parents)
     """
+    # print(source_name, targets_names, array_type)
     _processed: list[str] = []
     for item in items:
         blocks = item['data']
         assert blocks is not None, "Something went wrong."
+        # print(blocks.keys())
 
         # add children_name ref to every parents
         for parent_name in targets_names:
@@ -130,15 +110,29 @@ def add_source_ref_to_targets(
 
             # add name
             children: list[str] = getattr(parent_block, array_type)
+            # print("\t", parent_name, children)
             if source_name not in children:
-                children.append(source_name)
+                children.append(source_name.lower())
             _processed.append(parent_name)
 
     # we make sure they were all properly processed
-    for parent_name in targets_names:
-        if parent_name not in _processed:
-            raise ValueError(f"Parent block '{parent_name}' not found for block '{source_name}'.")
+    # print("\t"*2, _processed)
+    if len(targets_names) != len(_processed):
+        missing = set(targets_names) - set(_processed)
+        raise ValueError(f"Some {array_type} blocks not found for block '{source_name}': {', '.join(missing)}")
 
+def verify_parents(block: ScriptsBlock, items: list[Item]) -> None:
+    """
+    Verifies that all parents of the block exist in the items.
+    Raises a ValueError if any parent is missing.
+    """
+    if not block.parents:
+        return
+
+    for parent_name in block.parents:
+        parent_block = find_block_in_items(parent_name, items)
+        if parent_block is None:
+            raise ValueError(f"Parent block '{parent_name}' not found for block '{block.name}'.")
 
 def prepare_relationship(block: ScriptsBlock, items: list[Item]) -> None:
     """
@@ -151,7 +145,7 @@ def prepare_relationship(block: ScriptsBlock, items: list[Item]) -> None:
         add_source_ref_to_targets(block.name, parents, items, "children")
 
     # handle variants
-    variant = block.variant_of
+    variant = block.variant_of_deprecated
     if variant:
         add_source_ref_to_targets(block.name, [variant], items, "variants")
 
@@ -220,7 +214,7 @@ def get_source_parameter(ref_key: str, items: list[Item]) -> ParameterDefinition
     if origin_block_data is None:
         raise ValueError(f"Source block '{origin_block}' not found for parameter '{origin_param}'.")
     if origin_param not in origin_block_data.parameters:
-        raise ValueError(f"Source block '{origin_block}' has no parameter '{origin_param}'.")
+        raise ValueError(f"Source block '{origin_block}' has no parameter '{origin_param}' ({ref_key}).")
 
     return origin_block_data.parameters[origin_param]
 
@@ -243,6 +237,43 @@ def copy_parameters_ref(parameters: dict[str, ParameterDefinition], items: list[
             # only copy the description
             param.description = source_param.description
 
+def find_variants(blocks: dict[str, ScriptsBlock]) -> None:
+    # gather variants hierarchy
+    # key is source block id
+    # value is the block that's a variant
+    variants_hierarchy = {}
+    for block in blocks.values():
+        variant = block.variant
+        def_id = block.def_id
+        if variant is None:
+            continue
+        variants_hierarchy.setdefault(variant.source, []).append(def_id)
+
+        # copy parameters if needed
+        if variant.copy_source_parameters:
+            source_block = blocks.get(variant.source)
+            if source_block is None:
+                raise ValueError(f"Source block '{variant.source}' not found for variant '{def_id}'.")
+            # deep copy source params
+            source_params = copy.deepcopy(source_block.parameters)
+            for param in source_params.values():
+                param.is_from_variant = True
+
+            # update source parameters with the block's parameters
+            # to override any existing parameters with the block's parameters
+            block_params = block.parameters
+            for key, value in block_params.items():
+                source_params[key] = value
+            block.parameters = source_params
+
+    # assign variants to their source blocks
+    for source_id, variant_ids in variants_hierarchy.items():
+        source_block = blocks.get(source_id)
+        if source_block is None:
+            raise ValueError(f"Source block '{source_id}' not found for variants.")
+        if source_block.variants is None:
+            source_block.variants = []
+        source_block.variants.extend(variant_ids)
 
 # main
 
@@ -254,6 +285,9 @@ def prepare(item: Item, items: list[Item]) -> dict[str, ScriptsBlock]:
         prepare_relationship(block, items)
         copy_block_ref(block, items)
         copy_parameters_ref(block.parameters, items)
+
+    # find and assign variants to their source blocks
+    find_variants(blocks)
 
     # children and variants are appended in processing order, so sort them for stable output
     for block in blocks.values():
@@ -270,10 +304,15 @@ def prepare(item: Item, items: list[Item]) -> dict[str, ScriptsBlock]:
 def serialize(blocks: dict[str, ScriptsBlock]) -> dict[str, dict[str, Any]]:
     # only write the fields that were set, using their schema (alias) names
     # the version is only used for validation, so it is not written
-    return {
-        name: block.model_dump(by_alias=True, exclude_unset=True, exclude={"version"})
-        for name, block in blocks.items()
-    }
+    for block in blocks.values():
+        # Mark in-place list mutations as set after all relationship and ref processing.
+        if block.children:
+            block.children = block.children
+        if block.variants:
+            block.variants = block.variants
+    return ScriptsBlocksFile.model_validate(blocks).model_dump(
+        by_alias=True, exclude_unset=True, exclude={"__all__": {"version"}}
+    )
 
 
 def main():
@@ -286,8 +325,11 @@ def main():
         output_file.parent.mkdir(parents=True, exist_ok=True)
         with open(output_file, 'w', encoding='utf-8') as f:
             assert item['data'] is not None
-            json.dump(serialize(item['data']), f, indent=2, 
-                      ensure_ascii=False, sort_keys=True)
+            json.dump(
+                serialize(item['data']),
+                f, indent=2,
+                ensure_ascii=False, sort_keys=True
+            )
 
 if __name__ == "__main__":
     main()

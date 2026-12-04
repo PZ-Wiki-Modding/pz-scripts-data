@@ -1,0 +1,16 @@
+version: 1
+name: component
+"#ref": component
+description: ''
+variant:
+  name: component ContextMenuConfig
+  source: component
+  needs:
+    - id:
+        - ContextMenuConfig
+parents:
+- item
+- entity
+needsChildren:
+- contextEntry
+parameters: []

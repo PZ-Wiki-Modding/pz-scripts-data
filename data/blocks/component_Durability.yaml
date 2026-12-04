@@ -1,0 +1,13 @@
+version: 1
+name: component
+"#ref": component
+description: ''
+variant:
+  name: component Durability
+  source: component
+  needs:
+    - id:
+        - Durability
+parents:
+- item
+parameters: []

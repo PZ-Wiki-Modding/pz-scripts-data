@@ -8,8 +8,9 @@ import json
 import sys
 from pathlib import Path
 from typing import Annotated, Any, Literal, Self, TypeVar, Generic
+from deprecated.sphinx import deprecated
 
-from pydantic import BaseModel, ConfigDict, Field, WithJsonSchema, model_validator
+from pydantic import BaseModel, RootModel, ConfigDict, Field, WithJsonSchema, model_validator
 from pydantic.json_schema import GenerateJsonSchema, JsonSchemaValue
 from pydantic_core import core_schema
 
@@ -117,7 +118,7 @@ class BlockID(SchemaModel):
     )
     """A list of allowed ID values for this block. If not given, any value is 
     allowed."""
-    as_type: bool | None = Field(
+    deprecated_as_type: bool | None = Field(
         None,
         alias="asType",
     )
@@ -126,6 +127,13 @@ class BlockID(SchemaModel):
     a script block needs to be defined with the name 'component <componentID>' 
     as well as 'component' to cover all component types available with the 
     'values' attribute."""
+    @property
+    @deprecated(
+        reason="as_type is deprecated, use deprecated_as_type instead.",
+        version="1.4.0",
+    )
+    def as_type(self) -> bool | None:
+        return self.deprecated_as_type
     optional: list[str] | None = None
     """A list of ID values that are optional for this block type."""
     can_have_space: bool | None = Field(
@@ -374,16 +382,19 @@ class ParameterDeprecation(SchemaModel):
     """The version(s) in which the parameter is deprecated."""
 
 
-class ParameterNeed(SchemaModel):
+class Need(SchemaModel):
     """A condition on another parameter that must be met for this parameter to 
     be valid."""
 
-    name: str | None = None
+    parameter: str | None = Field(None, alias='name')
     """The name of the parameter that this condition depends on."""
+    # TODO: mark parameter as required when `forbidden_parameter` is not None
+    forbidden_parameter: bool | None = Field(None, alias='forbiddenParameter')
+    """Whenever the provided `parameter` is forbidden from being present."""
     values: list[str | Number | bool] | None = None
     """The values of the dependent parameter that must be met for this parameter 
     to be valid."""
-    value_to_type: dict[str, str] | None = Field(
+    deprecated_value_to_type: dict[str, str] | None = Field(
         None,
         alias="valueToType",
         examples=[{"integer": "float", "double": "float", "boolean": "boolean", "string": "string"}],
@@ -393,19 +404,27 @@ class ParameterNeed(SchemaModel):
     and it has a value 'integer', then this parameter should be of type 'float'. 
     The key is the value of the dependent parameter, and the value is the 
     expected type of this parameter when the dependent parameter has that value."""
+    @property
+    @deprecated(
+        reason="Use 'deprecated_value_to_type' instead.",
+        version="1.4.0",
+    )
+    def value_to_type(self) -> dict[str, str] | None:
+        return self.deprecated_value_to_type
     minimum: Number | None = None
-    """The minimum value for this parameter when the dependent parameter 
+    """The minimum value for the provided parameter when the dependent parameter 
     has a specific value. Requires the target parameter to be of type 'float' 
     or 'integer'."""
     maximum: Number | None = None
-    """The maximum value for this parameter when the dependent parameter 
+    """The maximum value for the provided parameter when the dependent parameter 
     has a specific value. Requires the target parameter to be of type 'float' 
     or 'integer'."""
     children: list[str] | None = None
-    """A list of child blocks that must be present for this parameter to be valid."""
+    """A list of child blocks that must be present."""
     parents: list[str] | None = None
-    """A list of parent blocks that must be present for this parameter to 
-    be valid."""
+    """A list of parent blocks that must be present."""
+    id: list[str] | None = None
+    """A list of IDs the script block must have."""
 
 
 class ParameterDefinition(SchemaModel):
@@ -472,7 +491,7 @@ class ParameterDefinition(SchemaModel):
     values: list[str | Number] | None = None
     """A list of allowed values for the parameter."""
     deprecated: ParameterDeprecation | None = None
-    needs: list[ParameterNeed] | None = None
+    needs: list[Need] | None = None
     """A list of conditions of other parameters that must be met for this 
     parameter to be valid."""
     incompatible_with: list[str] | None = Field(
@@ -493,6 +512,23 @@ class ParameterDefinition(SchemaModel):
         alias="seeAlso",
     )
     """A list of other parameters that are related to this one."""
+    is_from_variant: bool = False
+    """Indicates whether the parameter is originally from a variant."""
+
+class VariantDefinition(SchemaModel):
+    """Schema for defining a variant of a block type."""
+
+    name: str
+    """A representative name for the variant."""
+    source: str
+    """The source block type that this variant is based on."""
+    copy_source_parameters: bool | None = Field(
+        None,
+        alias="copySourceParameters",
+    )
+    """Indicates whether to copy source parameters from the source block type."""
+    needs: list[Need] | None = None
+    """A list of parameters that must be met for this variant to be valid."""
 
 
 class BlockDefinition(SchemaModel):
@@ -522,12 +558,19 @@ class BlockDefinition(SchemaModel):
         None,
         alias="#ref",
     )
-    """A reference to another block type. This allows sharing the same properties between multiple block types."""
-    variant_of: str | None = Field(
+    variant_of_deprecated: str | None = Field(
         None,
         alias="variantOf",
     )
-    """Indicates whether this block type is a variant of another block type. The value corresponds to the block type it is a variant of."""
+    @property
+    @deprecated(
+        reason="Accessing the variant source through the `variant_of` property is deprecated. Use `get_variant_source` instead.",
+        version="1.4.0"
+    )
+    def variant_of(self) -> str | None:
+        return self.get_variant_source()
+    variant: VariantDefinition | None = None
+    """Defines a variant of this block type."""
     name: str
     """The name of the block type."""
     any_name: bool | None = Field(
@@ -544,8 +587,9 @@ class BlockDefinition(SchemaModel):
     description: str | None = None
     """A brief description of the block type."""
     block_id: BlockID | None = Field(None, alias="ID")
-    parents: list[str] | None = None
+    parents: list[str] = Field(default_factory=list)
     """A list of valid parent block types."""
+    # TODO: swap to Need handling
     needs_children: list[str] | None = Field(
         None,
         alias="needsChildren",
@@ -556,8 +600,8 @@ class BlockDefinition(SchemaModel):
         alias="softOverride",
     )
     """Indicates whether the block can be soft overridden in scripts."""
-    is_root: bool | None = Field(
-        None,
+    is_root: bool = Field(
+        False,
         alias="isRoot",
     )
     """Indicates whether the block is a root document."""
@@ -582,6 +626,26 @@ class BlockDefinition(SchemaModel):
             raise ValueError("'pattern' is required when 'isRoot' is true")
         return self
 
+    def get_variant_source(self) -> str | None:
+        variant = self.variant
+        if variant is not None:
+            return variant.source
+        variant_of_deprecated = self.variant_of_deprecated
+        if variant_of_deprecated is not None:
+            @deprecated(
+                reason="The variant_of property is deprecated. It has now been replaced with `variant.source`.",
+                version="1.4.0"
+            )
+            def _get_deprecated_variant_of() -> str | None:
+                return variant_of_deprecated
+            return _get_deprecated_variant_of()
+        return None
+
+    def get_name(self) -> str:
+        variant = self.variant
+        if variant is not None:
+            return variant.name
+        return self.name
 
 class _BlocksJsonSchemaGenerator(GenerateJsonSchema):
     """Draft-07 output without null members, titles or `default: null` 
@@ -606,13 +670,59 @@ class _BlocksJsonSchemaGenerator(GenerateJsonSchema):
             return self.generate_inner(schema["schema"])
         return super().default_schema(schema)
 
+def _generate_default_def_id(data: dict[str, Any]) -> str:
+    return data['name']
+
+class ScriptsBlock(BlockDefinition):
+    """Block used by the pipeline: parameters are keyed by lowercase name and relations are filled in during preparation."""
+
+    # we change the parameters field structure from list to a dictionary
+    def_id: str = Field(default_factory=_generate_default_def_id, alias="def_id")
+    parameters: dict[str, ParameterDefinition] = Field(default_factory=dict) # pyright: ignore[reportIncompatibleVariableOverride]
+    children: list[str] = Field(default_factory=list)
+    variants: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _key_parameters_by_name(cls, data: Any) -> Any:
+        if not isinstance(data, dict):
+            return data
+        parameters = data.get("parameters", [])
+        if not isinstance(parameters, list):
+            return data
+
+        keyed: dict[str, Any] = {}
+        for param in parameters:
+            name = param.get("name") if isinstance(param, dict) else None
+            if not isinstance(name, str):
+                raise ValueError("every parameter must have a 'name' to be referenced")
+            keyed[name.lower()] = param
+        return {**data, "parameters": keyed}
+
+class ScriptsBlocksFile(RootModel[dict[str, ScriptsBlock]]):
+    """Root model for out/scriptsBlocks.json: maps block def_id -> ScriptsBlock."""
+    root: dict[str, ScriptsBlock]
+
+    # reimplement methods from dict class for convenience
+    def values(self):
+        return self.root.values()
+    def keys(self):
+        return self.root.keys()
+    def items(self):
+        return self.root.items()
+    def __len__(self) -> int:
+        return len(self.root)
+    def __getitem__(self, key: str) -> ScriptsBlock:
+        return self.root[key]
+    def get(self, key: str, default: ScriptsBlock | None = None) -> ScriptsBlock | None:
+        return self.root.get(key, default)
 
 def build_json_schema() -> dict[str, Any]:
     return BlockDefinition.model_json_schema(by_alias=True, schema_generator=_BlocksJsonSchemaGenerator)
 
 def output_json_schema(output: Path | str = DEFAULT_SCHEMA_OUTPUT) -> None:
     output_path = Path(output)
-    output_path.write_text(json.dumps(build_json_schema(), indent=2) + "\n", encoding="utf-8")
+    output_path.write_text(json.dumps(build_json_schema(), indent=2), encoding="utf-8")
     print(f"Wrote {output_path}")
 
 

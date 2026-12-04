@@ -1,0 +1,36 @@
+name: option
+variant:
+  name: option (integer)
+  source: option
+  needs:
+    - name: type
+      values:
+      - integer
+"#desc": option
+parents:
+- root_SandboxOptions
+ID: {}
+parameters:
+- name: min
+  "#ref": option_double/min
+  type:
+    main: integer
+- name: max
+  "#ref": option_double/max
+  type:
+    main: integer
+- name: type
+  description: The type of the option.
+  type:
+    main: string
+  values:
+  - integer
+  required: true
+- name: default
+  type:
+    main: integer
+  "#desc": option/default
+- name: page
+  "#ref": option/page
+- name: translation
+  "#ref": option/translation

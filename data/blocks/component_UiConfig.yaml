@@ -1,0 +1,16 @@
+version: 1
+name: component
+"#ref": component
+description: ''
+variant:
+  name: component UiConfig
+  source: component
+  needs:
+    - id:
+        - UiConfig
+parents:
+- entity
+parameters:
+- name: xuiSkin
+- name: entityStyle
+- name: uiEnabled

@@ -3,7 +3,7 @@ name = "pz-scripts-data"
 description = "Dataset for the Scripts of Project Zomboid."
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.12.3"
-version = "1.3.1"
+version = "1.4.0"
 license = "MIT"
 authors = [
     { name = "SimKDT" },
@@ -13,6 +13,7 @@ dependencies = [
     "jsonschema",
     "pydantic>=2.11",
     "typed-argparse>=0.3.1",
+    "deprecated>=3.0.1",
 ]
 classifiers = [
     "Programming Language :: Python :: 3.12",
@@ -37,4 +38,5 @@ pz_scripts_data = [
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "ruamel-yaml>=0.19.1",
 ]

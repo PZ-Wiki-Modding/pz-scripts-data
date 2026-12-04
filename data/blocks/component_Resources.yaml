@@ -1,0 +1,13 @@
+version: 1
+name: component
+"#ref": component
+description: ''
+variant:
+  name: component Resources
+  source: component
+  needs:
+    - id:
+        - Resources
+parents:
+- entity
+parameters: []

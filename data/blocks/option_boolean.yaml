@@ -1,0 +1,29 @@
+version: 1
+name: option
+variant:
+  name: option (boolean)
+  source: option
+  needs:
+    - name: type
+      values:
+      - boolean
+"#desc": option
+parents:
+- root_SandboxOptions
+ID: {}
+parameters:
+- name: type
+  description: The type of the option.
+  type:
+    main: string
+  values:
+  - boolean
+  required: true
+- name: default
+  type:
+    main: boolean
+  "#desc": option/default
+- name: page
+  "#ref": option/page
+- name: translation
+  "#ref": option/translation

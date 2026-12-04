@@ -1,0 +1,25 @@
+variant:
+  name: item (alarmclock)
+  source: item
+  copySourceParameters: true
+  needs:
+    - name: ItemType
+      values:
+        - base:alarmclock
+name: item
+"#ref": item
+parameters:
+  - name: AlarmSound
+    description: |-
+      The sound played by the alarm.
+    default: AlarmClockLoop
+    type:
+      main: block
+      block:
+        name: sound
+        fullType: true
+    needs:
+      - name: ItemType
+        values:
+          - base:alarmclock
+          - base:alarmclockclothing
