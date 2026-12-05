@@ -18,7 +18,6 @@ validate_data:
 
 format: validate_data
 	uv run python ./src/pz_scripts_data/formatBlocks.py
-	uv run python ./src/pz_scripts_data/sortItemParameters.py
 
 schema:
 	uv run python ./src/pz_scripts_data/schema.py
