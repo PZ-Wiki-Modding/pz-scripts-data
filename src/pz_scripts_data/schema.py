@@ -702,6 +702,7 @@ class ScriptsBlock(BlockDefinition):
 class ScriptsBlocksFile(RootModel[dict[str, ScriptsBlock]]):
     """Root model for out/scriptsBlocks.json: maps block def_id -> ScriptsBlock."""
     root: dict[str, ScriptsBlock]
+    """Dictionary mapping block def_id to ScriptsBlock instances."""
 
     # reimplement methods from dict class for convenience
     def values(self):
