@@ -159,21 +159,33 @@
         "description": "Mods that cannot be enabled at the same time as this mod. When enabled, the other mods will be unselectable. This mod will also become unselectable if any of the other mods are enabled.\n\nExample:\n```\nincompatible=theUnwantedMod,theOtherOne\n```",
         "name": "incompatible",
         "type": {
-          "main": "string"
+          "array": {
+            "separator": ",",
+            "type": "string"
+          },
+          "main": "array"
         }
       },
       "loadmodafter": {
         "description": "Loads the mod only after the set of mods listed.\n\nExample:\n```\nloadModAfter=someMod,anotherMod\n```",
         "name": "loadModAfter",
         "type": {
-          "main": "string"
+          "array": {
+            "separator": ",",
+            "type": "string"
+          },
+          "main": "array"
         }
       },
       "loadmodbefore": {
         "description": "Loads the mod before the set of mods listed.\n\nExample:\n```\nloadModBefore=someMod,anotherMod\n```",
         "name": "loadModBefore",
         "type": {
-          "main": "string"
+          "array": {
+            "separator": ",",
+            "type": "string"
+          },
+          "main": "array"
         }
       },
       "modversion": {
@@ -213,7 +225,11 @@
         "description": "Mods required to run this mod. Multiple mods can be specified separated by commas.\n\nExample:\n```\nrequire=theNeededMod,theOtherOne\n```",
         "name": "require",
         "type": {
-          "main": "string"
+          "array": {
+            "separator": ",",
+            "type": "string"
+          },
+          "main": "array"
         }
       },
       "tiledef": {
