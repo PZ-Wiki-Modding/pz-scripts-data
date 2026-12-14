@@ -29,9 +29,11 @@ parameters:
   description: |-
     The unique identifier of the mod, used in a mod list of the user or
     servers to activate the mod. Make sure to use something unique which isn't shared
-    between mods. 
+    between mods. The mod ID is suggested to only contain alphanumeric characters and underscores as they will be limited to such characters in the future. This limitation is notably imposed for the ability to use [mod storage](https://pzwiki.net/wiki/Mod_storage).
+
+    If you ever want to change the mod ID, you can provide the old mod ID in [renamedFromId](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-renamedfromid) and then safely change the `id`.
     
-    **Note:** This is not the same as the [Workshop ID](https://pzwiki.net/wiki/Workshop_ID).
+    **Note:** The mod ID is not the same as the [Workshop ID](https://pzwiki.net/wiki/Workshop_ID).
 - name: author
   type:
     main: string
@@ -144,6 +146,14 @@ parameters:
     main: string
   description: |-
     Name of pack files that need to be loaded by the game. Notably used for [Texture pack](https://pzwiki.net/wiki/Texture_pack) and [Tile pack](https://pzwiki.net/wiki/Mapping).
+- name: renamedFromId
+  description: |-
+    Used as a backward compatible [mod ID](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-id). It is recognized by [incompatible](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-incompatible), [loadModAfter](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-loadmodafter), [loadModBefore](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-loadmodbefore) and [require](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-require). It is also recognized from loading an old mod ID from the current active mods.
+
+    [ModStorage](https://pzwiki.net/wiki/ModStorage) notably requires a mod ID with a proper format so it's useful to swap over the mod ID without being destructive to other players. Repeating the parameter in the mod.info file will add new `renamedFromId` entries to be considered.
+  allowedDuplicate: true
+  type:
+    main: string
 - name: tiledef
   type:
     main: string
