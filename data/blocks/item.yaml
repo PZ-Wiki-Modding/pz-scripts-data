@@ -124,6 +124,28 @@ parameters:
     - Walkie
     - Webbing
     - Wrench
+- name: AttachSound
+  description: |-
+    Sound triggered when attaching an item to the hotbar.
+  type:
+    main: block
+    block:
+      name: sound
+      fullType: false
+      noAutoImport: false
+  seeAlso:
+    - DetachSound
+- name: DetachSound
+  description: |-
+    Sound triggered when detaching an item to the hotbar.
+  type:
+    main: block
+    block:
+      name: sound
+      fullType: false
+      noAutoImport: false
+  seeAlso:
+    - AttachSound
 - name: BandagePower
   itemTypes:
   - normal
