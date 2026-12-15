@@ -2585,6 +2585,21 @@
         "description": "Used to indicate where the item can be attached on the hotbar. The following values are commonly used in the base game:\n- Bedroll\n- BigBlade\n- BigWeapon\n- Guitar\n- GuitarAcoustic\n- Hammer\n- Holster\n- HolsterSmall\n- Knife\n- MeatCleaver\n- Nightstick\n- NotKnife\n- Pan\n- Racket\n- Rifle\n- Saucepan\n- Screwdriver\n- Shovel\n- Sword\n- Walkie\n- Webbing\n- Wrench",
         "name": "AttachmentType"
       },
+      "attachsound": {
+        "description": "Sound triggered when attaching an item to the hotbar.",
+        "name": "AttachSound",
+        "seeAlso": [
+          "DetachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
+          },
+          "main": "block"
+        }
+      },
       "bandagepower": {
         "itemTypes": [
           "normal"
@@ -3061,6 +3076,21 @@
         "type": {
           "block": {
             "name": "sound"
+          },
+          "main": "block"
+        }
+      },
+      "detachsound": {
+        "description": "Sound triggered when detaching an item to the hotbar.",
+        "name": "DetachSound",
+        "seeAlso": [
+          "AttachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
           },
           "main": "block"
         }
@@ -5166,6 +5196,22 @@
         "is_from_variant": true,
         "name": "AttachmentType"
       },
+      "attachsound": {
+        "description": "Sound triggered when attaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "AttachSound",
+        "seeAlso": [
+          "DetachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
+          },
+          "main": "block"
+        }
+      },
       "bandagepower": {
         "is_from_variant": true,
         "itemTypes": [
@@ -5692,6 +5738,22 @@
         "type": {
           "block": {
             "name": "sound"
+          },
+          "main": "block"
+        }
+      },
+      "detachsound": {
+        "description": "Sound triggered when detaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "DetachSound",
+        "seeAlso": [
+          "AttachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
           },
           "main": "block"
         }
@@ -8018,6 +8080,22 @@
         "is_from_variant": true,
         "name": "AttachmentType"
       },
+      "attachsound": {
+        "description": "Sound triggered when attaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "AttachSound",
+        "seeAlso": [
+          "DetachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
+          },
+          "main": "block"
+        }
+      },
       "bandagepower": {
         "is_from_variant": true,
         "itemTypes": [
@@ -8544,6 +8622,22 @@
         "type": {
           "block": {
             "name": "sound"
+          },
+          "main": "block"
+        }
+      },
+      "detachsound": {
+        "description": "Sound triggered when detaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "DetachSound",
+        "seeAlso": [
+          "AttachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
           },
           "main": "block"
         }
@@ -10849,6 +10943,22 @@
         "is_from_variant": true,
         "name": "AttachmentType"
       },
+      "attachsound": {
+        "description": "Sound triggered when attaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "AttachSound",
+        "seeAlso": [
+          "DetachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
+          },
+          "main": "block"
+        }
+      },
       "bandagepower": {
         "is_from_variant": true,
         "itemTypes": [
@@ -11405,6 +11515,22 @@
         "type": {
           "block": {
             "name": "sound"
+          },
+          "main": "block"
+        }
+      },
+      "detachsound": {
+        "description": "Sound triggered when detaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "DetachSound",
+        "seeAlso": [
+          "AttachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
           },
           "main": "block"
         }
@@ -13727,6 +13853,22 @@
         "is_from_variant": true,
         "name": "AttachmentType"
       },
+      "attachsound": {
+        "description": "Sound triggered when attaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "AttachSound",
+        "seeAlso": [
+          "DetachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
+          },
+          "main": "block"
+        }
+      },
       "bandagepower": {
         "is_from_variant": true,
         "itemTypes": [
@@ -14287,6 +14429,22 @@
         "type": {
           "block": {
             "name": "sound"
+          },
+          "main": "block"
+        }
+      },
+      "detachsound": {
+        "description": "Sound triggered when detaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "DetachSound",
+        "seeAlso": [
+          "AttachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
           },
           "main": "block"
         }
@@ -16652,6 +16810,22 @@
         "is_from_variant": true,
         "name": "AttachmentType"
       },
+      "attachsound": {
+        "description": "Sound triggered when attaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "AttachSound",
+        "seeAlso": [
+          "DetachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
+          },
+          "main": "block"
+        }
+      },
       "badcold": {
         "description": "",
         "name": "BadCold",
@@ -17303,6 +17477,22 @@
         ],
         "type": {
           "main": "integer"
+        }
+      },
+      "detachsound": {
+        "description": "Sound triggered when detaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "DetachSound",
+        "seeAlso": [
+          "AttachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
+          },
+          "main": "block"
         }
       },
       "digitalpadlock": {
@@ -19811,6 +20001,22 @@
         "is_from_variant": true,
         "name": "AttachmentType"
       },
+      "attachsound": {
+        "description": "Sound triggered when attaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "AttachSound",
+        "seeAlso": [
+          "DetachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
+          },
+          "main": "block"
+        }
+      },
       "bandagepower": {
         "is_from_variant": true,
         "itemTypes": [
@@ -20337,6 +20543,22 @@
         "type": {
           "block": {
             "name": "sound"
+          },
+          "main": "block"
+        }
+      },
+      "detachsound": {
+        "description": "Sound triggered when detaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "DetachSound",
+        "seeAlso": [
+          "AttachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
           },
           "main": "block"
         }
@@ -22700,6 +22922,22 @@
         "is_from_variant": true,
         "name": "AttachmentType"
       },
+      "attachsound": {
+        "description": "Sound triggered when attaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "AttachSound",
+        "seeAlso": [
+          "DetachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
+          },
+          "main": "block"
+        }
+      },
       "bandagepower": {
         "is_from_variant": true,
         "itemTypes": [
@@ -23239,6 +23477,22 @@
         "type": {
           "block": {
             "name": "sound"
+          },
+          "main": "block"
+        }
+      },
+      "detachsound": {
+        "description": "Sound triggered when detaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "DetachSound",
+        "seeAlso": [
+          "AttachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
           },
           "main": "block"
         }
@@ -25687,6 +25941,22 @@
         "is_from_variant": true,
         "name": "AttachmentType"
       },
+      "attachsound": {
+        "description": "Sound triggered when attaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "AttachSound",
+        "seeAlso": [
+          "DetachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
+          },
+          "main": "block"
+        }
+      },
       "bandagepower": {
         "is_from_variant": true,
         "itemTypes": [
@@ -26322,6 +26592,22 @@
         ],
         "type": {
           "main": "boolean"
+        }
+      },
+      "detachsound": {
+        "description": "Sound triggered when detaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "DetachSound",
+        "seeAlso": [
+          "AttachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
+          },
+          "main": "block"
         }
       },
       "digitalpadlock": {
@@ -29313,6 +29599,22 @@
         "is_from_variant": true,
         "name": "AttachmentType"
       },
+      "attachsound": {
+        "description": "Sound triggered when attaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "AttachSound",
+        "seeAlso": [
+          "DetachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
+          },
+          "main": "block"
+        }
+      },
       "bandagepower": {
         "is_from_variant": true,
         "itemTypes": [
@@ -29941,6 +30243,22 @@
         ],
         "type": {
           "main": "float"
+        }
+      },
+      "detachsound": {
+        "description": "Sound triggered when detaching an item to the hotbar.",
+        "is_from_variant": true,
+        "name": "DetachSound",
+        "seeAlso": [
+          "AttachSound"
+        ],
+        "type": {
+          "block": {
+            "fullType": false,
+            "name": "sound",
+            "noAutoImport": false
+          },
+          "main": "block"
         }
       },
       "digitalpadlock": {
