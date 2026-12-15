@@ -149,7 +149,7 @@
         }
       },
       "id": {
-        "description": "The unique identifier of the mod, used in a mod list of the user or\nservers to activate the mod. Make sure to use something unique which isn't shared\nbetween mods. \n\n**Note:** This is not the same as the [Workshop ID](https://pzwiki.net/wiki/Workshop_ID).",
+        "description": "The unique identifier of the mod, used in a mod list of the user or\nservers to activate the mod. Make sure to use something unique which isn't shared\nbetween mods. The mod ID is suggested to only contain alphanumeric characters and underscores as they will be limited to such characters in the future. This limitation is notably imposed for the ability to use [mod storage](https://pzwiki.net/wiki/Mod_storage).\n\nIf you ever want to change the mod ID, you can provide the old mod ID in [renamedFromId](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-renamedfromid) and then safely change the `id`.\n\n**Note:** The mod ID is not the same as the [Workshop ID](https://pzwiki.net/wiki/Workshop_ID).",
         "name": "id",
         "type": {
           "main": "string"
@@ -217,6 +217,14 @@
         "allowedDuplicate": true,
         "description": "Image which will show up in the mod manager as the mod image. Multiple posters can be used to show multiple images, but the first one will be used as the main poster in the mod manager. The rest will be in a list of images of the mod that users can click on to view.\n\nExample:\n```\nposter=poster.png\nposter=showcase.png\nposter=flying_chickens.png\nposter=credits.png\n```\n\nIf you have multiple versions of your mod (e.g., 42.12 and 42.13) and don't want to copy your images, you can leave them in the common folder and use the following (but use unique names for these images since it will use the pool of all mods and their images in the common folder):\n```\nposter=../common/mymodname_poster.png\nposter=../common/mymodname_showcase.png\nposter=../common/mymodname_flying_chickens.png\nposter=../common/mymodname_credits.png\n```",
         "name": "poster",
+        "type": {
+          "main": "string"
+        }
+      },
+      "renamedfromid": {
+        "allowedDuplicate": true,
+        "description": "Used as a backward compatible [mod ID](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-id). It is recognized by [incompatible](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-incompatible), [loadModAfter](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-loadmodafter), [loadModBefore](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-loadmodbefore) and [require](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/root_files/root_modinfo.html#scripts-root-modinfo-require). It is also recognized from loading an old mod ID from the current active mods.\n\n[ModStorage](https://pzwiki.net/wiki/ModStorage) notably requires a mod ID with a proper format so it's useful to swap over the mod ID without being destructive to other players. Repeating the parameter in the mod.info file will add new `renamedFromId` entries to be considered.",
+        "name": "renamedFromId",
         "type": {
           "main": "string"
         }
