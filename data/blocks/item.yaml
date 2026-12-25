@@ -592,11 +592,11 @@ parameters:
     main: block
     block:
       name: sound
-- name: Eattime
-  itemTypes:
-  - drainable
-  - food
-  - normal
+- name: EatTime
+  description: |-
+    Defines the food and pill consumption time of the `ISEatFoodAction` and `ISTakePillAction` [timed actions](https://pzwiki.net/wiki/Timed_Action_(Lua)).
+  type:
+    main: integer
 - name: EatType
   description: |-
     Used mostly on the Lua side and in [AnimNodes](https://pzwiki.net/wiki/AnimNode) as a [condition](https://pz-wiki-modding.github.io/PZ-API-Docs/xml/animNode.html#m-conditions) to mark what animation to use when eating this item. Based on the type of item, this is directly applied to the `FoodType` animation condition.
