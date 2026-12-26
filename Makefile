@@ -23,7 +23,13 @@ format: validate_data
 schema:
 	uv run python ./src/pz_scripts_data/schema.py
 
-release_package:
+# PyPi release chain
+cleanup:
+	find . -type d -name '__pycache__' -exec rm -rf {} +
+	rm -Rf src/*.egg-info
+	rm -rf build dist
+
+release_package: cleanup
 	rm -rf dist
 	rm -rf build
 
