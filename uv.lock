@@ -289,7 +289,7 @@ wheels = [
 
 [[package]]
 name = "pz-scripts-data"
-version = "1.4.0"
+version = "1.4.1"
 source = { editable = "." }
 dependencies = [
     { name = "deprecated" },

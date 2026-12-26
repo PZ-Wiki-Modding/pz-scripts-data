@@ -626,6 +626,20 @@ class BlockDefinition(SchemaModel):
             raise ValueError("'pattern' is required when 'isRoot' is true")
         return self
 
+    def get_parameters(self) -> list[ParameterDefinition]:
+        if self.parameters is None:
+            return []
+        return self.parameters
+
+    def get_parameter_data(self, parameter: str) -> ParameterDefinition | None:
+        for param in self.get_parameters():
+            if param.name == parameter:
+                return param
+        return None
+
+    def can_block_have_parameter(self, parameter: str) -> bool:
+        return self.get_parameter_data(parameter) is not None
+
     def get_variant_source(self) -> str | None:
         variant = self.variant
         if variant is not None:
@@ -646,6 +660,13 @@ class BlockDefinition(SchemaModel):
         if variant is not None:
             return variant.name
         return self.name
+
+    def get_required_parameters(self) -> list[str]:
+        l = []
+        for param in self.get_parameters():
+            if param.required == True:
+                l.append(param.name)
+        return l
 
 class _BlocksJsonSchemaGenerator(GenerateJsonSchema):
     """Draft-07 output without null members, titles or `default: null` 
@@ -698,6 +719,18 @@ class ScriptsBlock(BlockDefinition):
                 raise ValueError("every parameter must have a 'name' to be referenced")
             keyed[name.lower()] = param
         return {**data, "parameters": keyed}
+
+    def get_parameters(self) -> list[ParameterDefinition]:
+        if self.parameters is None:
+            return []
+        return list(self.parameters.values())
+
+    def get_parameter_data(self, parameter: str) -> ParameterDefinition | None:
+        return self.parameters.get(parameter.lower(), None)
+
+    def can_block_have_parameter(self, parameter: str) -> bool:
+        keys = self.parameters.keys()
+        return parameter.lower() in keys
 
 class ScriptsBlocksFile(RootModel[dict[str, ScriptsBlock]]):
     """Root model for out/scriptsBlocks.json: maps block def_id -> ScriptsBlock."""
