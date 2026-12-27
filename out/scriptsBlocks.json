@@ -608,9 +608,37 @@
       "hand"
     ],
     "def_id": "clock",
-    "description": "",
+    "description": "Create clock tiles with animated customized hands that actually move with the time.\n\n```cpp\nmodule Base\n{\n  clock cuckoo_tile_01_0\n  {\n    replacementSprite = cuckoo_clocks_body_0,\n    north = true,\n    handOffset = 0.4866 0.2132 0.7661,\n    hand hour\n    {\n      length = 0.05,\n      thickness = 0.0156,\n      texture = CuckooClocks/CuckooClockHand,\n      rgba = 0.149 0.118 0.102 1.0,\n    }\n    hand minute\n    {\n      length = 0.078,\n      thickness = 0.0156,\n      texture = CuckooClocks/CuckooClockHand,\n      rgba = 0.149 0.118 0.102 1.0,\n    }\n  }\n}\n```\n\nThe ID needs to be the specific tile name that this applies to. \n\nDue to an issue with script block IDs having the name of the block removed from the ID (see report [here](https://discord.com/channels/136501320340209664/1476602902607954043/1586556439340654735)), you need to make sure the tile name doesn't contain `clock` in it.",
     "name": "clock",
-    "parameters": {},
+    "parameters": {
+      "handoffset": {
+        "description": "The offset of the clock hands.",
+        "name": "handOffset",
+        "type": {
+          "array": {
+            "max": 3,
+            "min": 3,
+            "separator": " ",
+            "type": "float"
+          },
+          "main": "array"
+        }
+      },
+      "north": {
+        "description": "Whether the clock is facing north.",
+        "name": "north",
+        "type": {
+          "main": "boolean"
+        }
+      },
+      "replacementsprite": {
+        "description": "The sprite to use as the replacement for the clock when not displaying the animated hands.",
+        "name": "replacementSprite",
+        "type": {
+          "main": "boolean"
+        }
+      }
+    },
     "parents": [
       "module"
     ]
@@ -2323,11 +2351,72 @@
     ]
   },
   "hand": {
-    "ID": {},
+    "ID": {
+      "values": [
+        "hour",
+        "minute"
+      ]
+    },
     "def_id": "hand",
-    "description": "",
+    "description": "Defines a hand for a [clock](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/clock.html). Possible IDs are `hour` and `minute`.",
     "name": "hand",
-    "parameters": {},
+    "parameters": {
+      "length": {
+        "default": 1.0,
+        "description": "The length of the hand.",
+        "name": "length",
+        "type": {
+          "main": "float"
+        }
+      },
+      "rgba": {
+        "description": "The color of the hand in RGBA format. The values need to go from 0.0 to 1.0.",
+        "name": "rgba",
+        "type": {
+          "array": {
+            "max": 4,
+            "min": 4,
+            "separator": " ",
+            "type": "float"
+          },
+          "main": "array"
+        }
+      },
+      "texture": {
+        "default": "white.png",
+        "description": "The texture file for the hand. The base game uses two different textures for the hour and minute hands:\n- Hour hand: `media/textures/IsoObject/ClockHandHourRed.png`\n- Minute hand: `media/textures/IsoObject/ClockHandMinuteBlack.png`",
+        "name": "texture",
+        "type": {
+          "file": {
+            "extension": "png",
+            "relativeTo": "media/textures"
+          },
+          "main": "file"
+        }
+      },
+      "textureinfo": {
+        "default": "nan",
+        "description": "The texture coordinates for the hand. This should be an array of four float values representing in order:\n- texture width\n- texture height\n- texture x offset\n- texture y offset",
+        "name": "textureInfo",
+        "type": {
+          "array": {
+            "max": 4,
+            "min": 4,
+            "separator": " ",
+            "type": "float"
+          },
+          "main": "array"
+        }
+      },
+      "thickness": {
+        "default": 0.1,
+        "description": "The thickness of the hand.",
+        "name": "thickness",
+        "type": {
+          "main": "float"
+        }
+      }
+    },
     "parents": [
       "clock"
     ]
