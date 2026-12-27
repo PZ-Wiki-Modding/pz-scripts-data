@@ -1,7 +1,57 @@
 version: 1
 name: clock
-description: ''
+description: |-
+  Create clock tiles with animated customized hands that actually move with the time.
+
+  ```cpp
+  module Base
+  {
+    clock cuckoo_tile_01_0
+    {
+      replacementSprite = cuckoo_clocks_body_0,
+      north = true,
+      handOffset = 0.4866 0.2132 0.7661,
+      hand hour
+      {
+        length = 0.05,
+        thickness = 0.0156,
+        texture = CuckooClocks/CuckooClockHand,
+        rgba = 0.149 0.118 0.102 1.0,
+      }
+      hand minute
+      {
+        length = 0.078,
+        thickness = 0.0156,
+        texture = CuckooClocks/CuckooClockHand,
+        rgba = 0.149 0.118 0.102 1.0,
+      }
+    }
+  }
+  ```
+
+  The ID needs to be the specific tile name that this applies to. 
+  
+  Due to an issue with script block IDs having the name of the block removed from the ID (see report [here](https://discord.com/channels/136501320340209664/1476602902607954043/1586556439340654735)), you need to make sure the tile name doesn't contain `clock` in it.
 parents:
 - module
 ID: {}
-parameters: []
+parameters:
+- name: handOffset
+  description: |-
+    The offset of the clock hands.
+  type:
+    main: array
+    array:
+      type: float
+      separator: " "
+      min: 3
+      max: 3
+- name: north
+  description: |-
+    Whether the clock is facing north.
+  type:
+    main: boolean
+- name: replacementSprite
+  description: The sprite to use as the replacement for the clock when not displaying the animated hands.
+  type:
+    main: boolean

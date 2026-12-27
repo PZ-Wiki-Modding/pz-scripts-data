@@ -1,7 +1,57 @@
 version: 1
 name: hand
-description: ''
+description: |-
+  Defines a hand for a [clock](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/clock.html). Possible IDs are `hour` and `minute`.
 parents:
 - clock
-ID: {}
-parameters: []
+ID:
+  values:
+    - hour
+    - minute
+parameters:
+- name: length
+  description: The length of the hand.
+  default: 1.0
+  type:
+    main: float
+- name: thickness
+  description: The thickness of the hand.
+  default: 0.1
+  type:
+    main: float
+- name: texture
+  description: |-
+    The texture file for the hand. The base game uses two different textures for the hour and minute hands:
+    - Hour hand: `media/textures/IsoObject/ClockHandHourRed.png`
+    - Minute hand: `media/textures/IsoObject/ClockHandMinuteBlack.png`
+  default: white.png
+  type: 
+    main: file
+    file:
+      relativeTo: media/textures
+      extension: png
+- name: textureInfo
+  description: |-
+    The texture coordinates for the hand. This should be an array of four float values representing in order:
+    - texture width
+    - texture height
+    - texture x offset
+    - texture y offset
+  default: nan
+  type:
+    main: array
+    array:
+      type: float
+      separator: " "
+      min: 4
+      max: 4
+- name: rgba
+  description: |-
+    The color of the hand in RGBA format. The values need to go from 0.0 to 1.0.
+  type:
+    main: array
+    array:
+      separator: " "
+      type: float
+      min: 4
+      max: 4
